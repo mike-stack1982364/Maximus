@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.log
+*.tsbuildinfo
+.DS_Store
+playwright-report/
+test-results/
+simulation-results/*.json
+!simulation-results/.gitkeep
+!simulation-results/tournament-120.json
