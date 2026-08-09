@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "porous-rain",
+  "title": "The Drinking Earth",
+  "family": "ecology",
+  "designIntent": "Rain turns porous terrain into a timing and route decision: food production improves while heavy movement and unreinforced building work become vulnerable.",
+  "weight": 100,
+  "compatibility": {
+    "requiresSystems": ["weather", "terrain", "formations", "construction"],
+    "excludesPacks": ["permanent-drought"]
+  },
+  "signals": [
+    {
+      "id": "darkened-ground",
+      "channel": "visual",
+      "cue": "Porous tiles darken and show shallow pooling while saturated."
+    },
+    {
+      "id": "mud-step",
+      "channel": "audio",
+      "cue": "Heavy formations produce a distinct wet footfall on saturated tiles."
+    },
+    {
+      "id": "saturation-badge",
+      "channel": "text",
+      "cue": "Inspected affected terrain shows a Saturated state badge."
+    }
+  ],
+  "effects": [
+    {
+      "id": "wet-farm-yield",
+      "when": {
+        "weather": "rain",
+        "terrainTags": ["porous"],
+        "minimumCycleTicks": 200
+      },
+      "target": {
+        "category": "resource",
+        "tags": ["farm", "provisions"]
+      },
+      "operation": "gather-rate",
+      "valueBasisPoints": 1200,
+      "minimumBasisPoints": 0,
+      "maximumBasisPoints": 1200,
+      "signalIds": ["darkened-ground", "saturation-badge"]
+    },
+    {
+      "id": "wet-heavy-movement",
+      "when": {
+        "weather": "rain",
+        "terrainTags": ["porous"],
+        "minimumCycleTicks": 120
+      },
+      "target": {
+        "category": "unit",
+        "tags": ["heavy"]
+      },
+      "operation": "move-speed",
+      "valueBasisPoints": -1500,
+      "minimumBasisPoints": -1500,
+      "maximumBasisPoints": 0,
+      "signalIds": ["darkened-ground", "mud-step", "saturation-badge"]
+    },
+    {
+      "id": "wet-foundation-work",
+      "when": {
+        "weather": "rain",
+        "terrainTags": ["porous"],
+        "minimumCycleTicks": 200
+      },
+      "target": {
+        "category": "building",
+        "tags": ["foundation", "unreinforced"]
+      },
+      "operation": "construction-rate",
+      "valueBasisPoints": -1000,
+      "minimumBasisPoints": -1000,
+      "maximumBasisPoints": 0,
+      "signalIds": ["darkened-ground", "saturation-badge"]
+    }
+  ],
+  "evidence": {
+    "clueThreshold": 1,
+    "supportedThreshold": 3,
+    "confirmedThreshold": 6,
+    "atlasHint": "Rain appears to change how porous ground supports growth, weight, and foundations.",
+    "atlasEffect": "Sustained rain saturates porous terrain: farms gather faster, while heavy formations and unreinforced construction lose tempo."
+  },
+  "counterplay": [
+    {
+      "id": "stable-route",
+      "description": "Route heavy forces along roads or highland rather than saturated porous ground.",
+      "requiresReachableTag": "stable-ground"
+    },
+    {
+      "id": "light-formation",
+      "description": "Use light formations whose movement is not reduced by saturation.",
+      "requiresReachableTag": "light-unit"
+    },
+    {
+      "id": "reinforced-foundation",
+      "description": "Reinforce exposed construction or build on stable terrain.",
+      "requiresReachableTag": "reinforcement-material"
+    }
+  ],
+  "audit": {
+    "maxAbsoluteBasisPoints": 1500,
+    "requiresSymmetricAccess": true,
+    "recursiveTriggerDepth": 0,
+    "minimumSignalChannels": 2
+  }
+}

@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible game or repository defect.
+title: "[Bug]: "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks. Please preserve the seed and replay/save when the defect involves a match.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Player-visible defect
+      description: What happened, and what should have happened?
+      placeholder: The worker stopped gathering after…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and device
+      placeholder: Firefox 144, Windows 11, keyboard and mouse
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include exact commands, tick/time, seed, law pack, doctrine and side when known.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Replay, save, hashes or screenshots
+      description: Attach non-sensitive evidence. Never include credentials or unrelated browser data.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Match cannot complete or data is lost
+        - Core strategy behaves incorrectly
+        - Important feedback/control is impaired
+        - Cosmetic or minor
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched for an existing report and removed private information.
+          required: true

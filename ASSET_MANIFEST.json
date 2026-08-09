@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "apps/web/public/axiarch-mark.svg",
+      "title": "Axiarch Mark",
+      "creator": "Axiarch project",
+      "source": "Original project artwork",
+      "retrieved": "2026-08-09",
+      "license": "All rights reserved",
+      "licenseUrl": null,
+      "modifications": "None",
+      "sha256": "2920a30be04ca192d5f15620a730a0f2874b8ce2a30ae416efe18bfb00719a68"
+    }
+  ],
+  "note": "All other version 0.1 visuals are original runtime-generated vector geometry."
+}

@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/protocol" },
+    { "path": "packages/sim" },
+    { "path": "apps/web" },
+    { "path": "tools" },
+    { "path": "tests" }
+  ]
+}

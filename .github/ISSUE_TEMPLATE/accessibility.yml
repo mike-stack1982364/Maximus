@@ -1,0 +1,42 @@
+name: Accessibility barrier
+description: Report a barrier without needing to disclose a diagnosis.
+title: "[Accessibility]: "
+labels: ["quality:accessibility"]
+body:
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Barrier
+      description: What task could not be completed or understood?
+    validations:
+      required: true
+  - type: textarea
+    id: route
+    attributes:
+      label: Access method and exact route
+      description: For example keyboard, screen reader, zoom, color settings, reduced motion or touch.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and device
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected alternative or behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: alternative
+    attributes:
+      label: Is there a reasonable alternative path?
+      options:
+        - No
+        - Yes, but it is substantially harder
+        - Yes
+        - Unknown
+    validations:
+      required: true

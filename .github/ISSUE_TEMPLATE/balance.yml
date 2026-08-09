@@ -1,0 +1,37 @@
+name: Balance finding
+description: Report a potentially dominant, degenerate or unsustainable strategy.
+title: "[Balance]: "
+labels: ["type:balance"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Falsifiable balance hypothesis
+      placeholder: Raider doctrine dominates player slot 1 under hydrology packs because…
+    validations:
+      required: true
+  - type: textarea
+    id: corpus
+    attributes:
+      label: Seed and configuration corpus
+      description: Include sides, doctrines, laws, version and sample size.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Results
+      description: Win/completion rates, duration, resources, strategy and attached JSON/replays.
+    validations:
+      required: true
+  - type: textarea
+    id: player_effect
+    attributes:
+      label: Player-visible harm
+      description: Explain why the result reduces viable decisions or counterplay.
+    validations:
+      required: true
+  - type: textarea
+    id: candidate
+    attributes:
+      label: Candidate intervention and rollback trigger
