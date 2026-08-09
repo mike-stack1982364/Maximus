@@ -1,0 +1,21 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "rootDir": "..",
+    "tsBuildInfoFile": "../node_modules/.cache/axiarch-tests.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": [
+    "**/*.ts",
+    "../apps/web/src/game/actionCatalog.ts",
+    "../apps/web/src/game/controlGroups.ts",
+    "../apps/web/src/game/roleGuide.ts",
+    "../apps/web/src/game/selectionOrder.ts",
+    "../apps/web/src/game/uiSignatures.ts",
+    "../apps/web/src/game/visualLanguage.ts",
+    "../apps/web/src/game/view.ts"
+  ],
+  "references": [{ "path": "../packages/protocol" }, { "path": "../packages/sim" }]
+}

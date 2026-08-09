@@ -1,0 +1,19 @@
+{
+  "name": "Axiarch: Empires of the Unwritten",
+  "short_name": "Axiarch",
+  "description": "A deterministic causal-world strategy game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050c0a",
+  "theme_color": "#071410",
+  "icons": [
+    {
+      "src": "./axiarch-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

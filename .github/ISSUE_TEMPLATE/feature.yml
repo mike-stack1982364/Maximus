@@ -1,0 +1,39 @@
+name: Feature proposal
+description: Propose a bounded player-visible capability.
+title: "[Feature]: "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Player-visible outcome
+      description: Describe the new decision or experience, not only an implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: strategic_value
+    attributes:
+      label: Strategic value
+      description: What meaningful choice, counterplay or information problem does this create?
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Likely systems and protocol impact
+      description: Packages, commands, saves/replays, content and performance implications.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance evidence
+      description: Tests, tournament strata, performance, accessibility and human playtest gates.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Smallest complete version and exclusions
+    validations:
+      required: true

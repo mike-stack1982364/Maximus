@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "first-contact",
+  "title": "First Contact",
+  "seedPolicy": {
+    "mode": "player"
+  },
+  "map": {
+    "width": 56,
+    "height": 42,
+    "topology": "frontier"
+  },
+  "players": [
+    {
+      "slot": 1,
+      "team": 1,
+      "controller": "configurable",
+      "doctrine": "adaptive",
+      "factionId": "concord"
+    },
+    {
+      "slot": 2,
+      "team": 2,
+      "controller": "ai",
+      "doctrine": "raider",
+      "factionId": "concord"
+    }
+  ],
+  "lawFamilies": ["material", "weather", "ecology"],
+  "victoryRoutes": ["conquest", "convergence", "horizon"],
+  "limits": {
+    "maxTicks": 36000,
+    "maxEntities": 2500,
+    "populationPerPlayer": 200
+  }
+}

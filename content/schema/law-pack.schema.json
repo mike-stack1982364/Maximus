@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiarch.invalid/schema/law-pack.schema.json",
+  "title": "Axiarch causal law pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "id",
+    "title",
+    "family",
+    "designIntent",
+    "weight",
+    "compatibility",
+    "signals",
+    "effects",
+    "evidence",
+    "counterplay",
+    "audit"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contentVersion": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/nonEmptyText" },
+    "family": { "enum": ["material", "weather", "ecology"] },
+    "designIntent": { "$ref": "#/$defs/nonEmptyText" },
+    "weight": { "type": "integer", "minimum": 1, "maximum": 10000 },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiresSystems", "excludesPacks"],
+      "properties": {
+        "requiresSystems": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "excludesPacks": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/signal" }
+    },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/effect" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clueThreshold",
+        "supportedThreshold",
+        "confirmedThreshold",
+        "atlasHint",
+        "atlasEffect"
+      ],
+      "properties": {
+        "clueThreshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "supportedThreshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "confirmedThreshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "atlasHint": { "$ref": "#/$defs/nonEmptyText" },
+        "atlasEffect": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "counterplay": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "requiresReachableTag"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "description": { "$ref": "#/$defs/nonEmptyText" },
+          "requiresReachableTag": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxAbsoluteBasisPoints",
+        "requiresSymmetricAccess",
+        "recursiveTriggerDepth",
+        "minimumSignalChannels"
+      ],
+      "properties": {
+        "maxAbsoluteBasisPoints": { "type": "integer", "minimum": 1, "maximum": 5000 },
+        "requiresSymmetricAccess": { "type": "boolean" },
+        "recursiveTriggerDepth": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "minimumSignalChannels": { "type": "integer", "minimum": 2, "maximum": 4 }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "channel", "cue"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "channel": { "enum": ["visual", "audio", "text", "motion"] },
+        "cue": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when",
+        "target",
+        "operation",
+        "valueBasisPoints",
+        "minimumBasisPoints",
+        "maximumBasisPoints",
+        "signalIds"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["weather", "terrainTags", "minimumCycleTicks"],
+          "properties": {
+            "weather": { "enum": ["clear", "rain", "mist", "gale", "heat"] },
+            "terrainTags": {
+              "type": "array",
+              "uniqueItems": true,
+              "maxItems": 8,
+              "items": { "$ref": "#/$defs/id" }
+            },
+            "minimumCycleTicks": { "type": "integer", "minimum": 0, "maximum": 72000 }
+          }
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["category", "tags"],
+          "properties": {
+            "category": { "enum": ["unit", "building", "resource", "terrain", "production"] },
+            "tags": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "operation": {
+          "enum": [
+            "gather-rate",
+            "move-speed",
+            "damage",
+            "armor",
+            "construction-rate",
+            "production-rate",
+            "regeneration"
+          ]
+        },
+        "valueBasisPoints": { "type": "integer", "minimum": -5000, "maximum": 5000 },
+        "minimumBasisPoints": { "type": "integer", "minimum": -5000, "maximum": 5000 },
+        "maximumBasisPoints": { "type": "integer", "minimum": -5000, "maximum": 5000 },
+        "signalIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  }
+}

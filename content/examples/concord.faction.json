@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "concord",
+  "name": "The Concord",
+  "thesis": "A flexible baseline civilization that converts scouting evidence into adaptable logistics without receiving hidden law knowledge.",
+  "openings": ["forward-scout", "distributed-economy", "guarded-advance"],
+  "modifiers": [
+    {
+      "id": "survey-discipline",
+      "targetTag": "scout",
+      "stat": "vision",
+      "valueBasisPoints": 750,
+      "tradeoff": "Scouts cost more production time, so early information competes with economic tempo."
+    },
+    {
+      "id": "distributed-depots",
+      "targetTag": "depot",
+      "stat": "cost",
+      "valueBasisPoints": -800,
+      "tradeoff": "Depots provide less protection than the universal structure."
+    }
+  ],
+  "counterplay": [
+    "Punish the Concord while it invests in broad scouting rather than force.",
+    "Attack separated depots to turn distributed efficiency into a defense burden."
+  ],
+  "accessibilitySignals": [
+    "Survey units use a distinct split-compass silhouette and labelled selection portrait.",
+    "Distributed depots use a unique roof outline in addition to faction color."
+  ],
+  "prohibitedAutomaticAnswers": ["reveal-hidden-law", "ignore-fog", "unconditional-resource-bonus"]
+}

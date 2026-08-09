@@ -1,0 +1,69 @@
+name: Nightly simulation
+
+on:
+  schedule:
+    - cron: "43 16 * * *"
+  workflow_dispatch:
+    inputs:
+      matches:
+        description: Complete matches to execute
+        required: true
+        default: "480"
+        type: choice
+        options:
+          - "240"
+          - "480"
+          - "960"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-simulation
+  cancel-in-progress: true
+
+env:
+  CI: true
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  MATCHES: ${{ inputs.matches || '480' }}
+
+jobs:
+  soak:
+    name: Seed, law and doctrine soak
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@f2b2b233b538f500472c7274c7012f57857d8ce0 # v4.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install frozen dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run asserted headless soak
+        run: >-
+          node --import tsx tools/simulate.ts
+          --matches "$MATCHES"
+          --seed-offset 1000000
+          --replay-sample 48
+          --assert
+          --json simulation-results/nightly-${{ github.run_id }}.json
+
+      - name: Upload full results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nightly-simulation-${{ github.run_id }}
+          path: simulation-results/nightly-${{ github.run_id }}.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiarch.invalid/schema/scenario.schema.json",
+  "title": "Axiarch scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "id",
+    "title",
+    "seedPolicy",
+    "map",
+    "players",
+    "lawFamilies",
+    "victoryRoutes",
+    "limits"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contentVersion": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/text" },
+    "seedPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["fixed", "player", "daily"] },
+        "seed": { "type": "integer", "minimum": -2147483648, "maximum": 4294967295 }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "topology"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 32, "maximum": 80 },
+        "height": { "type": "integer", "minimum": 24, "maximum": 60 },
+        "topology": { "enum": ["frontier", "basin", "crossroads", "archipelago"] }
+      }
+    },
+    "players": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slot", "team", "controller", "doctrine"],
+        "properties": {
+          "slot": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "team": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "controller": { "enum": ["human", "ai", "configurable"] },
+          "doctrine": {
+            "enum": ["adaptive", "raider", "fortress", "investigator", "expansionist"]
+          },
+          "factionId": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "lawFamilies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "enum": ["material", "weather", "ecology"] }
+    },
+    "victoryRoutes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "enum": ["conquest", "convergence", "horizon"] }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxTicks", "maxEntities", "populationPerPlayer"],
+      "properties": {
+        "maxTicks": { "type": "integer", "minimum": 1200, "maximum": 108000 },
+        "maxEntities": { "type": "integer", "minimum": 32, "maximum": 2500 },
+        "populationPerPlayer": { "type": "integer", "minimum": 10, "maximum": 500 }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "text": { "type": "string", "minLength": 1, "maxLength": 200 }
+  }
+}
